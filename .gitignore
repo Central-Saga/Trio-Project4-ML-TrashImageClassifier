@@ -20,3 +20,8 @@ captures/
 
 # APK hasil build
 *.apk
+
+# Artefak training/evaluasi Python
+ml/artifacts/
+__pycache__/
+*.pyc
