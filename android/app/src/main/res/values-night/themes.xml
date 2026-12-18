@@ -1,10 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.TrashLens" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.TrashLens" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">@color/background_navy</item>
         <item name="android:navigationBarColor">@color/surface_primary</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:fontFamily">sans</item>
     </style>
-    <style name="Theme.TrashLens" parent="Base.Theme.TrashLens" />
 </resources>
