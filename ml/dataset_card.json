@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_card_version": "1.0.0",
+  "generated_at": "2026-12-19T00:00:00Z",
+  "dataset": {
+    "name": "TrashNet",
+    "description": "Dataset klasifikasi sampah 6 kelas (cardboard, glass, metal, paper, plastic, trash) yang dikumpulkan oleh Gary Thung dan Mindy Yang. Dataset ini berisi foto-foto sampah dengan latar belakang bersih dan pencahayaan terkontrol.",
+    "version": "mirror-garythung-trashnet-hf",
+    "source": {
+      "primary": {
+        "name": "TrashNet (original)",
+        "authors": ["Gary Thung", "Mindy Yang"],
+        "institution": "Stanford University / Bobst",
+        "year": 2016,
+        "url": "https://github.com/garythung/trashnet",
+        "license": "CC-BY 4.0",
+        "doi": "10.13140/RG.2.2.16954.93121"
+      },
+      "mirror": {
+        "name": "garythung/trashnet (HuggingFace)",
+        "url": "https://huggingface.co/datasets/garythung/trashnet",
+        "license": "MIT",
+        "commit": "main branch, accessed 2026-12-18",
+        "note": "Mirror resmi di HuggingFace dengan lisensi MIT; dataset asli CC-BY 4.0"
+      }
+    },
+    "access": {
+      "type": "public",
+      "download_method": "huggingface_hub (datasets library) atau git clone",
+      "retention": "Permanen di HuggingFace; mirror lokal di repo ini hanya untuk golden case (6 gambar)",
+      "location": "ml-contract/golden/images/ (6 gambar, 1 per label, ~200 KB total)"
+    },
+    "statistics": {
+      "total_images": 2527,
+      "per_class": {
+        "cardboard": 403,
+        "glass": 501,
+        "metal": 410,
+        "paper": 594,
+        "plastic": 482,
+        "trash": 137
+      },
+      "image_format": "JPG",
+      "resolution_range": "variabel (asli 512x384 hingga 1500x1500), diresize ke 224x224 untuk training",
+      "color_space": "RGB",
+      "background": "bersih, netral (putih/abu-abu)",
+      "lighting": "studio, terkontrol"
+    }
+  },
+  "split": {
+    "method": "deterministic hash of filename (SHA-256, seed=20261218)",
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "counts": {
+      "train": 1768,
+      "val": 379,
+      "test": 380,
+      "note": "Total 2527; split otomatis oleh ml/prepare.py"
+    },
+    "per_class_split": {
+      "train": {
+        "cardboard": 282,
+        "glass": 350,
+        "metal": 287,
+        "paper": 415,
+        "plastic": 337,
+        "trash": 97
+      },
+      "val": {
+        "cardboard": 60,
+        "glass": 75,
+        "metal": 61,
+        "paper": 89,
+        "plastic": 72,
+        "trash": 22
+      },
+      "test": {
+        "cardboard": 61,
+        "glass": 76,
+        "metal": 62,
+        "paper": 90,
+        "plastic": 73,
+        "trash": 18
+      }
+    },
+    "no_leakage": true,
+    "leakage_check": "Nama file unik per gambar; hash berbasis nama file memastikan gambar yang sama tidak muncul di split berbeda",
+    "subject_split": "Tidak relevan (tidak ada subjek/manusia dalam foto)"
+  },
+  "labels": {
+    "definition": {
+      "cardboard": "Kardus dan kemasan kertas (kotak, kardus bergelombang, kemasan cereal)",
+      "glass": "Botol dan wadah kaca (botol minuman, toples, gelas)",
+      "metal": "Kaleng dan logam (kaleng minuman, kaleng makanan, tutup botol logam)",
+      "paper": "Kertas dan majalah (koran, majalah, kertas kantor, surat kabar)",
+      "plastic": "Botol dan kemasan plastik (botol air, botol shampoo, kemasan plastik)",
+      "trash": "Sampah campuran / tidak dapat didaur ulang dalam 5 kelas di atas (styrofoam, plastik kering, kantong plastik, dsb.)"
+    },
+    "labeling_procedure": {
+      "method": "Folder-per-class (struktur direktori = label)",
+      "annotators": "Original dataset creators (Gary Thung, Mindy Yang)",
+      "quality_control": "Manual verification oleh pembuat dataset",
+      "ambiguous_cases": "Beberapa gambar 'trash' berisi plastik kering yang mirip 'plastic'; beberapa 'paper' vs 'cardboard' tipis sulit dibedakan",
+      "conflict_resolution": "Mengikuti label folder asli; tidak ada relabeling manual di repo ini"
+    },
+    "multi_object_policy": "Satu objek dominan per foto; dataset asli fokus pada single-item classification",
+    "out_of_scope": "Foto dengan multi-objek campuran, sampah elektronik, bahan berbahaya, organik, tekstil"
+  },
+  "preprocessing": {
+    "resize": {
+      "method": "bilinear",
+      "target_size": [224, 224],
+      "note": "Dilakukan oleh ml/prepare.py dan training pipeline; aspek ratio dipertahankan dengan padding hitam bila perlu"
+    },
+    "augmentation": {
+      "train": [
+        "RandomFlip horizontal (p=0.5)",
+        "RandomRotation 0.1 rad (~5.7°)",
+        "RandomZoom 0.1 (90-110%)",
+        "RandomContrast 0.1",
+        "RandomBrightness 0.1"
+      ],
+      "val_test": "none"
+    },
+    "normalization": "Model mengandung layer Rescaling(1./255) internal; input pipeline mengirim float32 [0,255]",
+    "value_range": [0.0, 255.0],
+    "color_order": "RGB"
+  },
+  "golden_cases": {
+    "source": "6 gambar asli dari dataset TrashNet (1 per label) dipilih otomatis oleh ml/tools/generate_golden_from_dataset.py",
+    "selection_criteria": "Top-1 prediction benar dengan confidence ≥ 0.994",
+    "images": {
+      "cardboard": "cardboard115.jpg",
+      "glass": "glass130.jpg",
+      "metal": "metal100.jpg",
+      "paper": "paper114.jpg",
+      "plastic": "plastic103.jpg",
+      "trash": "trash106.jpg"
+    },
+    "stored_at": "ml-contract/golden/images/golden_<label>.png",
+    "license": "MIT (mirror) / CC-BY 4.0 (asli)"
+  },
+  "ethics_and_bias": {
+    "geographic_bias": "Dataset dikumpulkan di lingkungan laboratorium (Stanford/Bobst). Kemasan produk dan tata letak sampah di wilayah lain (mis. Asia Tenggara) mungkin berbeda.",
+    "class_imbalance": "Kelas 'trash' signifikan lebih sedikit (137 vs 400-500). Model cenderung bias ke kelas mayoritas.",
+    "background_bias": "Latar belakang bersih netral tidak merepresentasikan kondisi dunia nyata (lantai keramik, rumput, keranjang sampah).",
+    "lighting_bias": "Pencahayaan studio seragam; performa drop pada cahaya alami bervariasi.",
+    "mitigation": [
+      "Augmentasi rotasi, zoom, kontras, brightness saat training",
+      "Ambang confidence 0.70 untuk menandai prediksi ragu",
+      "Dokumentasi batasan di model_card.json dan README"
+    ]
+  },
+  "usage_rights": {
+    "commercial_use": "Diperbolehkan (CC-BY 4.0 / MIT mirror) dengan atribusi",
+    "modification": "Diperbolehkan",
+    "distribution": "Diperbolehkan dengan menyertakan lisensi dan atribusi",
+    "attribution_required": "Ya — 'TrashNet dataset by Gary Thung and Mindy Yang (CC-BY 4.0)' atau 'TrashNet dataset via HuggingFace garythung/trashnet (MIT)'"
+  },
+  "artifacts_in_repo": {
+    "golden_images": "ml-contract/golden/images/golden_<label>.png (6 files)",
+    "golden_cases": "ml-contract/golden/cases.jsonl",
+    "labels_txt": "ml-contract/labels.txt",
+    "manifest": "ml-contract/model_manifest.json",
+    "note": "Dataset penuh (2527 gambar) TIDAK disertakan di repo; hanya 6 golden case untuk kontrak audit"
+  },
+  "references": [
+    "Thung, G. & Yang, M. (2016). TrashNet: A Dataset for Waste Classification. GitHub: https://github.com/garythung/trashnet",
+    "HuggingFace mirror: https://huggingface.co/datasets/garythung/trashnet",
+    "Original paper: Thung, G. (2016). Waste Classification using Convolutional Neural Networks. Stanford CS231n Project."
+  ]
+}
