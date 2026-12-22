@@ -1,0 +1,51 @@
+{
+  "seed": 20261218,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total": 2527,
+  "invalid": [],
+  "splits": {
+    "val": {
+      "file_jsonl": "ml/ml/artifacts/splits/val.jsonl",
+      "file_csv": "ml/data/splits/val.csv",
+      "count": 357,
+      "labels": {
+        "cardboard": 57,
+        "glass": 70,
+        "metal": 56,
+        "paper": 94,
+        "plastic": 69,
+        "trash": 11
+      }
+    },
+    "train": {
+      "file_jsonl": "ml/ml/artifacts/splits/train.jsonl",
+      "file_csv": "ml/data/splits/train.csv",
+      "count": 1789,
+      "labels": {
+        "cardboard": 286,
+        "glass": 346,
+        "metal": 285,
+        "paper": 419,
+        "plastic": 349,
+        "trash": 104
+      }
+    },
+    "test": {
+      "file_jsonl": "ml/ml/artifacts/splits/test.jsonl",
+      "file_csv": "ml/data/splits/test.csv",
+      "count": 381,
+      "labels": {
+        "cardboard": 60,
+        "glass": 85,
+        "metal": 69,
+        "paper": 81,
+        "plastic": 64,
+        "trash": 22
+      }
+    }
+  }
+}

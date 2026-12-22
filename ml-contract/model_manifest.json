@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "format": "tflite",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "golden_version": "1.0.0",
+  "model": {
+    "asset_name": "trashnet_model_final.tflite",
+    "file": "ml-contract/model.tflite",
+    "format": "tflite",
+    "export_pipeline": "tflite_converter",
+    "sha256": "cf419fd9f21265abcb6b985499bae05865e538288802a25814b47600f62a4c62",
+    "size_bytes": 16087840,
+    "framework": "tensorflow",
+    "architecture": "EfficientNetB0",
+    "license": "MIT"
+  },
+  "labels": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "inputs": [
+    {
+      "name": "serving_default_input_layer_1:0",
+      "index": 0,
+      "dtype": "float32",
+      "shape": [1, 224, 224, 3],
+      "layout": "NHWC",
+      "semantics": "RGB image tensor in [0,255]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "StatefulPartitionedCall_1:0",
+      "index": 486,
+      "dtype": "float32",
+      "shape": [1, 6],
+      "count": 6,
+      "semantics": "softmax probability per label",
+      "loss_compatibility": "sparse_categorical_crossentropy"
+    }
+  ],
+  "preprocessing": {
+    "resize": "bilinear",
+    "crop": "center",
+    "interpolation": "bilinear",
+    "valueRange": [0.0, 255.0],
+    "colorOrder": "RGB",
+    "normalization": "none; model contains rescaling layer",
+    "mean": [0.0, 0.0, 0.0],
+    "std": [1.0, 1.0, 1.0],
+    "scale": 1.0,
+    "channel_order": "RGB",
+    "alpha": false,
+    "grayscale": false
+  },
+  "policy": {
+    "confidence_threshold": 0.70,
+    "max_input_bytes": 10485760,
+    "max_input_dimension": 4096,
+    "abstain_action": "Show candidate label with low-confidence marker"
+  },
+  "golden": {
+    "cases_file": "ml-contract/golden/cases.jsonl",
+    "tolerance": {
+      "max_abs_diff": 0.01
+    },
+    "backend": "tflite"
+  }
+}","path":
