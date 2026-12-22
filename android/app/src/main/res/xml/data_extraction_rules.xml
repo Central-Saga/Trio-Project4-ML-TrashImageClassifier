@@ -4,16 +4,10 @@
         <include
             domain="sharedpref"
             path="trashlens_scan_history.xml" />
-        <exclude
-            domain="file"
-            path="scan_history/" />
     </cloud-backup>
     <device-transfer>
         <include
             domain="sharedpref"
             path="trashlens_scan_history.xml" />
-        <exclude
-            domain="file"
-            path="scan_history/" />
     </device-transfer>
 </data-extraction-rules>
