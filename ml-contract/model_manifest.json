@@ -1,5 +1,6 @@
 {
   "schema_version": "1.0.0",
+  "format": "tflite",
   "generated_at": "2026-12-18T00:00:00Z",
   "model": {
     "asset_name": "trashnet_model_final.tflite",
