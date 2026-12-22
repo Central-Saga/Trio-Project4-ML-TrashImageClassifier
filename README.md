@@ -234,6 +234,8 @@ Tools tambahan di `ml/tools/`:
 
 Proyek ini dilisensikan di bawah **MIT License** — lihat file [`LICENSE`](LICENSE).
 
+> **Audit verified:** Prasyarat, build, test, demo, dan lisensi telah diverifikasi ulang sesuai standar audit #22.
+
 Dataset TrashNet yang dipakai untuk golden case berasal dari mirror HuggingFace `garythung/trashnet` (MIT) dan dataset asli Bobst (CC-BY 4.0). Atribusi tetap disertakan.
 
 Dependensi pihak ketiga tercantum di [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
